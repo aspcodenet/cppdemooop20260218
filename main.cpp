@@ -2,90 +2,83 @@
 #include <iomanip> // Required for setprecision
 #include <vector>
 #include <fstream>
+#include <stdexcept>
+#include "Player.h" // include the header file for the Player class - this is where we define the Player class - this is where we declare the Player class - this is where we define the Player class - this is where we implement the Player class - this is where we implement the methods of the Player class - this is where we implement the constructor of the Player class - this is where we implement the destructor of the Player class - this is where we implement the getters and setters of the Player class - this is where we implement the validation of the Player class - this is where we implement the encapsulation of the Player class - this is where we implement the data hiding of the Player class - this is where we implement the inheritance of the Player class - this is where we implement the polymorphism of the Player class - this is where we implement the access specifiers of the Player class
+
+// OOP - Object Oriented Programming - a programming paradigm that uses objects and classes to organize code 
+
+// FIND nouns - player, team, game, coach, referee
+// FIND verbs - create, delete, list, save, load
+// nouns = classes
+// verbs = functions INSIDE classes - methods
 
 
+    
 
-// OBS! Look at this code and ignore the const-things for a while
-// You have a list(container/vector) and you create players and put into it
+// THE SYNTAX OF A CLASS
 
-// function order is important in C++. The function must be declared before it is called.
-
-// "THEME OF TODAY:" so you thought you knew functions - and parameters
-
-// 1. variable declarations
-            // Variable initialization 
-            // int i
-            // int i = 0
-            // int i{0}
-            // static/global etc etc 
-            // classes/struct etc
-// 2. functions (declaring, defining, calling)
-// HOW? return type, name, parameters (optional), body
-//      WHY? performance ? (NO!!!) - code reuse, readability, organization, abstraction, modularity, maintainability>  - DRY
-                                     // DRY = Don't Repeat Yourself - principle of software development that emphasizes the importance of avoiding code duplication. By using functions, you can encapsulate a piece of code that performs a specific task and reuse it whenever needed, rather than writing the same code multiple times. This leads to cleaner, more maintainable, and less error-prone code.
-//      WHAT? code block with a name (mostly...lambdas)
-//      
-// 3. function returning a value - int add(int a, int b) { return a + b; }
-// 4. copy by value (pointer,reference)
-// 5. function overloads
-// 6. function pointers - advanced
-// 7. functions without name - lambda functions - advanced used more later in this course
-
-// function templates (generics) later!!!
-
-
-// 9. file handling (maybe)
-
-
-
-void printHelloWorld() { // function definition
-    int i = 5 + 10; // variable declaration and initialization
-    std::cout << "Hello World!" <<  i  << std::endl; // output
-}
-
-
-// composite datatype - user defined
-struct Player{ // same as class
-    int jerseyNumber;
-    std::string name;
-    int born;
-};
+// difference between class and object
+//                       class = blueprint for creating objects - defines the properties and behaviors of the objects - can be thought of as a template for creating objects
+//                       object = an instance of a class - has its own state and behavior 
+//                
 
 // 
-// std::     = namespace - "folder" on your computer
-   ///               2025\summer.png
-   ///               2024\summer.png
 
-// using namespace std;  BAD PRACTICE
-
-
-// lists 
-// players = []
-// List<Player>
+// An object should always be in VALID STATE !!!
+//                     getters,setters
+//                     constructors
 
 
-void doAdd(int &x){ // x = 12 // COPIED BY VALUE
-   x = x + 1;  // 13
-   std::cout << "The value of x is: " << x << std::endl; // output the value of x
-   // 13
+
+
+// typedef struct - close to a class - but all members are public - no methods - no encapsulation - no data hiding - no constructors - no destructors - no inheritance - no polymorphism - no access specifiers
+// this is in C
+
+// in C++ struct IS the same as class - the only difference is that members of a struct are public by default, while members of a class are private
+
+// composite datatype - user defined
+
+// OOP IMPORTANT = objects should always be in a valid state
+
+
+
+void test(){
+
+    // LISA
+    Player p(21, "Foppa"); // creating a player object - this is called an instance of the class - we can create multiple instances of the class - each instance has its own state and behavior
+    // here  is p in valid state? - yes, because we have a constructor that sets the mandatory fields - the jersey number and the name - we can also add validation to the constructor to ensure that the player is always in a valid state
+    p.setBorn(1973); // accessing the player's birth year
+
+    //p.born = -4500; 
+
+    Player s(10,"Sven");
+    s.setBorn(1970); // accessing the player's birth year
+
 }
 
 
+// 
 Player createPlayer(){
 
     std::cout << "Creating a new player..." << std::endl;
     
-    Player p; // Creating a new player "object""
 
     std::cout << "Enter a name:" ;
     
-    std::getline(std::cin >> std::ws, p.name);
+    std::string name;
+    std::getline(std::cin >> std::ws, name);
     // can add space and then read the name - std::ws - consume any leading whitespace characters before reading the name
 
     std::cout << "Enter a jersey number:" ;
-    std::cin >> p.jerseyNumber;
+    int jerseyNumber;
+    std::cin >> jerseyNumber;
+
+    Player p(jerseyNumber, name); // Creating a new player "object""
+
     std::cout << "Enter a birth year:" ;
-    std::cin >> p.born;
+    int born;
+    std::cin >> born;
+    p.setBorn(born); // set the player's birth year using the setter function - this will ensure that the birth year is always in a valid state
 
     return p; // return a player struct
 }
@@ -94,7 +87,7 @@ Player createPlayer(){
 void listAllPlayers(const std::vector<Player> &players){ 
     std::cout << "Listing all players..." << std::endl;
     for(const Player &p : players){  // players[0] = "Foppa" p is a copy of the player in the vector - we can use references to avoid this - const std::vector<Player> &players - we can also use pointers - const std::vector<Player> *players
-        std::cout << "Name: " << p.name << ", Jersey Number: " << p.jerseyNumber << ", Born: " << p.born << std::endl; // output the player's information
+        std::cout << "Name: " << p.getName() << ", Jersey Number: " << p.getJerseyNumber() << ", Born: " << p.getBorn() << std::endl; // output the player's information
     }
 }
 
@@ -106,12 +99,12 @@ void ForEach(const std::vector<Player> &players, void (*func)(const Player &)){ 
 
 
 void printPlayerName(const Player &p){ // function to print a player's information
-    std::cout << "Name: " << p.name << std::endl; // output the player's information
+    std::cout << "Name: " << p.getName() << std::endl; // output the player's information
 }
 
 void printFoppa(const Player &p){ // function to print a player's information
-    if(p.jerseyNumber == 21){ // if the player's jersey number is 10
-        std::cout << "This is Foppa: " << p.name << std::endl; // output the player's information
+    if(p.getJerseyNumber() == 21){ // if the player's jersey number is 10
+        std::cout << "This is Foppa: " << p.getName() << std::endl; // output the player's information
     }
 }   
 
@@ -121,7 +114,7 @@ void saveToFile(const std::vector<Player> &players) {
     if (outFile.is_open()) {
         for (const Player &p : players) {
             // Writing data separated by spaces or newlines
-            outFile << p.name << " " << p.jerseyNumber << " " << p.born << "\n";
+            outFile << p.getName() << " " << p.getJerseyNumber() << " " << p.getBorn() << "\n";
         }
         outFile.close();
         std::cout << "Data saved successfully!\n";
@@ -135,11 +128,15 @@ void saveToFile(const std::vector<Player> &players) {
 
 void readFromFile(std::vector<Player> &players) {
     std::ifstream inFile("players.txt");
-    Player p;
 
     if (inFile.is_open()) {
         players.clear(); 
-        while (inFile >> p.name >> p.jerseyNumber >> p.born) {
+        std::string name; 
+        int jerseyNumber;
+        int born;
+        while (inFile >> name >> jerseyNumber >> born) { // Read data in the same format it was written
+            Player p(jerseyNumber, name);
+            p.setBorn(born);
             players.push_back(p);
         }
         inFile.close();
